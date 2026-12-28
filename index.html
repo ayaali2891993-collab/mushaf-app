@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#FBF6EC">
+<title>المصحف مع التلاوة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body class="theme-paper">
+<header class="topbar">
+  <div class="top-row">
+    <button class="chip" id="btnNav" aria-label="الانتقال">☰ الفهرس</button>
+    <div class="tools">
+      <button class="chip small" id="btnFontDown" aria-label="تصغير الخط">A-</button>
+      <button class="chip small" id="btnFontUp" aria-label="تكبير الخط">A+</button>
+      <button class="chip small" id="btnTheme" aria-label="الوضع الليلي">🌙</button>
+    </div>
+  </div>
+  <div class="surah-title" id="surahTitle">…</div>
+  <div class="meta-row">
+    <span id="juzLabel"></span>
+    <span class="dot">•</span>
+    <span id="hizbLabel"></span>
+    <span class="dot">•</span>
+    <span id="pageLabel"></span>
+    <button class="chip small view-toggle" id="btnView">🖼️ صورة المصحف</button>
+  </div>
+</header>
+
+<main id="stage">
+  <section id="textView" class="page-frame" aria-live="polite">
+    <div class="ornament top-orn">۞ ۞ ۞</div>
+    <div id="pageText" class="page-text"></div>
+    <div class="ornament bottom-orn">۞</div>
+    <div class="page-foot" id="pageFoot"></div>
+  </section>
+  <section id="imageView" class="page-frame hidden">
+    <div class="img-wrap"><img id="pageImg" alt="صفحة المصحف" decoding="async"></div>
+  </section>
+  <div id="loading" class="loading">جاري تحميل المصحف…</div>
+</main>
+
+<footer class="player">
+  <div class="live-ayah hidden" id="liveAyah"></div>
+  <div class="now-row">
+    <span id="nowLabel">دوسي على أي آية علشان تبدأي التلاوة منها</span>
+    <select id="reciterSel" aria-label="القارئ"></select>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="controls">
+    <button class="ctl" id="btnPrevPage" aria-label="الصفحة السابقة"><span class="ico">➡️</span><small>صفحة</small></button>
+    <button class="ctl" id="btnPrevAyah" aria-label="الآية السابقة"><span class="ico">⏭️</span><small>آية</small></button>
+    <button class="ctl play" id="btnPlay" aria-label="تشغيل">▶️</button>
+    <button class="ctl" id="btnNextAyah" aria-label="الآية التالية"><span class="ico">⏮️</span><small>آية</small></button>
+    <button class="ctl" id="btnNextPage" aria-label="الصفحة التالية"><span class="ico">⬅️</span><small>صفحة</small></button>
+  </div>
+</footer>
+
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true">
+  <div class="drawer-card">
+    <div class="drawer-head">
+      <strong>الانتقال إلى</strong>
+      <button class="chip small" id="btnCloseNav">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="surah">السور</button>
+      <button class="tab" data-tab="juz">الأجزاء</button>
+      <button class="tab" data-tab="hizb">الأحزاب</button>
+      <button class="tab" data-tab="page">صفحة</button>
+    </div>
+    <div class="tab-body" id="tabSurah"><div class="grid surah-grid" id="surahGrid"></div></div>
+    <div class="tab-body hidden" id="tabJuz"><div class="grid num-grid" id="juzGrid"></div></div>
+    <div class="tab-body hidden" id="tabHizb"><div class="grid num-grid" id="hizbGrid"></div></div>
+    <div class="tab-body hidden" id="tabPage">
+      <div class="page-jump">
+        <input id="pageInput" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم الصفحة (١ - ٦٠٤)">
+        <button class="chip" id="btnGoPage">اذهب</button>
+      </div>
+      <label class="resume" id="resumeBox"></label>
+    </div>
+    <label class="opt"><input type="checkbox" id="chkHizbStop"> الوقوف عند نهاية كل حزب</label>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<audio id="audioA" preload="auto" playsinline></audio>
+<audio id="audioB" preload="auto" playsinline></audio>
+<script src="app.js"></script>
+</body>
+</html>
