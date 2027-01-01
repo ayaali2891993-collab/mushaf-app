@@ -11,9 +11,10 @@
     hassan: { name: 'الشيخ حسن صالح (مرتل)', mode: 'surah', base: 'https://cdn.mp3quran.net/audio/hassan-saleh/r1/' },
     minshawi: { name: 'الشيخ محمد صديق المنشاوي (مجوّد)', mode: 'ayah', base: 'https://everyayah.com/data/Minshawy_Mujawwad_64kbps/', basmala: true },
     husary: { name: 'الشيخ محمود خليل الحصري (مجوّد)', mode: 'ayah', base: 'https://everyayah.com/data/Husary_Mujawwad_64kbps/', basmala: false },
-    abdulbasit: { name: 'الشيخ عبد الباسط عبد الصمد (مجوّد)', mode: 'ayah', base: 'https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/', basmala: true }
+    abdulbasit: { name: 'الشيخ عبد الباسط عبد الصمد (مجوّد)', mode: 'ayah', base: 'https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/', basmala: true },
+    ayyub: { name: 'الشيخ محمد أيوب (مرتل)', mode: 'ayah', base: 'https://everyayah.com/data/Muhammad_Ayyoub_128kbps/', basmala: true }
   };
-  var RECITER_ORDER = ['hassan', 'minshawi', 'husary', 'abdulbasit'];
+  var RECITER_ORDER = ['hassan', 'minshawi', 'husary', 'abdulbasit', 'ayyub'];
   var PAGE_IMG = 'https://files.quran.app/hafs/madani/width_1920/page';
   var PAGE_IMG_FALLBACK = 'https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/';
   var BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
@@ -822,6 +823,7 @@
       renderPage();
       applyView();
       bindControls();
+      $('reciterSel').value = S.reciter;
       updateHighlight(true);
       window.__mushaf = { S: S, startAt: startAt, pageOf: pageOf, audio: audio, HT: HT, D: D };
     }).catch(function (err) {
